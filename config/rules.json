@@ -1,0 +1,14 @@
+{
+  "dataset_name": "orders_pipeline",
+  "required_columns": ["order_id", "customer_id", "amount", "status", "created_at"],
+  "unique_keys": ["order_id"],
+  "not_null": ["order_id", "customer_id", "amount", "created_at"],
+  "ranges": {
+    "amount": { "min": 0.01, "max": 1000000.0 }
+  },
+  "allowed_values": {
+    "status": ["PENDING", "PAID", "SHIPPED", "CANCELLED"]
+  },
+  "max_null_rate": 0.05,
+  "max_age_hours": 48
+}

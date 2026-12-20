@@ -1,0 +1,32 @@
+name: Data Quality Monitoring
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Run DQ checks
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          python src/monitor.py \
+            --data data/sample_orders.csv \
+            --rules config/rules.json \
+            --out-dir reports
+      - name: Upload report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dq-report
+          path: reports/

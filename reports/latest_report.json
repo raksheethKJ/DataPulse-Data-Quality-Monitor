@@ -1,0 +1,56 @@
+{
+  "dataset": "orders_pipeline",
+  "run_timestamp_utc": "20261220T073625Z",
+  "row_count": 5,
+  "quarantined_rows": 3,
+  "quarantine_file": "reports\\quarantine\\quarantine_20261220T073625Z.csv",
+  "passed_all": false,
+  "failed_checks": 5,
+  "findings": [
+    {
+      "check": "schema_required_columns",
+      "passed": true,
+      "details": "All required columns present"
+    },
+    {
+      "check": "uniqueness",
+      "passed": false,
+      "details": "1 duplicate rows on ['order_id']"
+    },
+    {
+      "check": "not_null:order_id",
+      "passed": true,
+      "details": "0/5 nulls (0.0%, threshold 5.0%)"
+    },
+    {
+      "check": "not_null:customer_id",
+      "passed": false,
+      "details": "1/5 nulls (20.0%, threshold 5.0%)"
+    },
+    {
+      "check": "not_null:amount",
+      "passed": true,
+      "details": "0/5 nulls (0.0%, threshold 5.0%)"
+    },
+    {
+      "check": "not_null:created_at",
+      "passed": true,
+      "details": "0/5 nulls (0.0%, threshold 5.0%)"
+    },
+    {
+      "check": "range:amount",
+      "passed": false,
+      "details": "1 rows outside {'min': 0.01, 'max': 1000000.0}"
+    },
+    {
+      "check": "allowed_values:status",
+      "passed": false,
+      "details": "1 rows not in ['PENDING', 'PAID', 'SHIPPED', 'CANCELLED']"
+    },
+    {
+      "check": "freshness:created_at",
+      "passed": false,
+      "details": "1 rows older than 48h or unparseable"
+    }
+  ]
+}
